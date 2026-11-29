@@ -1229,13 +1229,6 @@
   function closeDialog(dialog, skipRestoreFocus) {
     if (!dialog) return;
     dialog.__skipRestoreFocus = Boolean(skipRestoreFocus);
-    if (dialog.id === 'project-modal' && dialog.open) {
-      var restoreHash = dialog.__prevHash || '';
-      dialog.__prevHash = null;
-      try {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search + restoreHash);
-      } catch (e) {}
-    }
     if (typeof dialog.close === 'function') {
       if (dialog.open) {
         dialog.close();
@@ -1255,8 +1248,21 @@
 
   function readCaseHash() {
     var h = window.location.hash || '';
-    if (h.indexOf('#case/') === 0) return decodeURIComponent(h.slice(6));
-    return null;
+    if (h.indexOf('#case/') !== 0) return null;
+    var id = h.slice(6);
+    if (!id) return null;
+    try { id = decodeURIComponent(id); } catch (e) { return null; }
+    var exists = data.projects.some(function (proj) { return proj.id === id; });
+    return exists ? id : null;
+  }
+
+  function restoreCaseHash(dialog) {
+    var restoreHash = dialog.__prevHash || '';
+    dialog.__prevHash = null;
+    currentModalProjectId = null;
+    try {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search + restoreHash);
+    } catch (e) {}
   }
 
   function openProjectModal(projectId, triggerEl) {
@@ -1462,6 +1468,11 @@
 
     closeBtn.addEventListener('click', function () {
       closeDialog(modal);
+    });
+
+    // Restore permalink state on any close path, including native Esc.
+    modal.addEventListener('close', function () {
+      restoreCaseHash(modal);
     });
 
     if (prevBtn) {
@@ -2501,7 +2512,9 @@
   initProjectModal();
 
   var initialCase = readCaseHash();
-  if (initialCase) openProjectModal(initialCase);
+  if (initialCase) {
+    openProjectModal(initialCase, $('#preview-open') || document.querySelector('#projects .project-row') || document.body);
+  }
 
   initProjectPreview();
   initTerminal();

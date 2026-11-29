@@ -1287,7 +1287,9 @@
     } catch (e) {}
 
     var categoryLabel = proj.category + ' (' + proj.status + ')';
-    if (proj.role) categoryLabel += ' · ' + proj.role;
+    if (proj.role && proj.role !== proj.status && proj.role !== proj.category) {
+      categoryLabel += ' · Role: ' + proj.role;
+    }
     $('#modal-category').textContent = categoryLabel;
     $('#modal-title').textContent = proj.title;
 

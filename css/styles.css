@@ -496,7 +496,7 @@ img, svg {
   margin-top: 4px;
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.02em;
   color: var(--text-3);
   white-space: nowrap;
@@ -531,7 +531,7 @@ img, svg {
 
 .nav-num {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   color: var(--text-3);
   transition: color var(--fast);
 }
@@ -799,7 +799,7 @@ img, svg {
   border-radius: var(--radius-control);
   background: var(--surface);
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.01em;
   color: var(--text-2);
 }
@@ -875,9 +875,9 @@ img, svg {
 .hero-title {
   margin: 0 0 26px;
   /* em (not ch) so the fallback face cannot resize the measure before the webfont loads */
-  max-width: 10em;
+  max-width: 12em;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4.95vw, 4rem);
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.035em;
@@ -1238,7 +1238,7 @@ img, svg {
   display: block;
   margin-bottom: 6px;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.01em;
   color: var(--text-3);
 }
@@ -1364,7 +1364,7 @@ img, svg {
 .section-index {
   padding-top: 7px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.06em;
   color: var(--accent);
 }

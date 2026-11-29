@@ -749,9 +749,9 @@ img, svg {
 }
 
 .btn-primary {
-  background: var(--text);
-  color: var(--bg);
-  border-color: var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 
 .btn-primary:hover {
@@ -812,10 +812,9 @@ img, svg {
   border: 0;
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--text-2);
   white-space: nowrap;
 }
@@ -1308,6 +1307,7 @@ img, svg {
    06. Section Headers
    -------------------------------------------------------------------------- */
 .section-header {
+  position: relative;
   display: grid;
   grid-template-columns: 48px minmax(0, 1.05fr) minmax(0, 0.82fr);
   align-items: start;
@@ -1315,6 +1315,50 @@ img, svg {
   margin-bottom: clamp(36px, 5vw, 64px);
   padding-top: 18px;
   border-top: 1px solid var(--border-strong);
+}
+
+.section-header::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: trace-in 560ms var(--ease) both;
+}
+
+@keyframes trace-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.section-header::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 24px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: node-in 400ms var(--ease) 260ms both;
+}
+
+@keyframes node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .section-index {
@@ -1370,23 +1414,22 @@ img, svg {
   border: 1px solid var(--border);
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
   color: var(--text-2);
   cursor: pointer;
   transition: background-color var(--fast), color var(--fast), border-color var(--fast);
 }
 
 .filter-btn:hover {
-  border-color: var(--text);
+  border-color: var(--border-strong);
   color: var(--text);
 }
 
 .filter-btn.is-active {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .work-count {
@@ -1401,22 +1444,6 @@ img, svg {
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 14px;
-}
-
-.status-legend {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.status-legend .status-badge {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  font-size: 0.7rem;
-  color: var(--text-3);
 }
 
 .work-layout {
@@ -1472,6 +1499,7 @@ img, svg {
 .project-row.is-active {
   background: var(--accent-soft);
   border-bottom-color: var(--accent);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 
 .project-row.is-active .row-title {
@@ -1569,9 +1597,21 @@ img, svg {
 }
 
 .preview-rule {
+  position: relative;
   width: 38px;
-  height: 3px;
+  height: 2px;
   margin-bottom: 18px;
+  background: var(--accent);
+}
+
+.preview-rule::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: var(--accent);
 }
 
@@ -1622,15 +1662,27 @@ img, svg {
 }
 
 .preview-flow {
+  position: relative;
   display: grid;
   gap: 0;
   margin: 0 0 20px;
-  padding: 0;
+  padding: 0 0 0 14px;
   list-style: none;
   border-top: 1px solid var(--border);
 }
 
+.preview-flow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 1px;
+  background: var(--border-strong);
+}
+
 .preview-flow .flow-node {
+  position: relative;
   display: flex;
   align-items: baseline;
   gap: 8px;
@@ -1639,6 +1691,18 @@ img, svg {
   font-size: 0.8rem;
   line-height: 1.4;
   color: var(--text-2);
+}
+
+.preview-flow .flow-node::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: -14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--surface);
 }
 
 .preview-flow .flow-step-num {
@@ -1650,6 +1714,7 @@ img, svg {
 .preview-impact {
   margin: 0 0 20px;
   padding: 10px 12px;
+  border-left: 2px solid var(--accent);
   background: var(--accent-soft);
   font-size: 0.85rem;
   line-height: 1.55;
@@ -1674,8 +1739,8 @@ img, svg {
    -------------------------------------------------------------------------- */
 .observatory-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(28px, 4vw, 56px);
   align-items: start;
 }
 
@@ -1688,6 +1753,17 @@ img, svg {
   letter-spacing: -0.015em;
 }
 
+.obs-bio {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.obs-bio .obs-title {
+  font-size: clamp(1.15rem, 1.4vw, 1.3rem);
+  line-height: 1.2;
+}
+
 .obs-body p {
   max-width: 66ch;
   margin-bottom: 14px;
@@ -1698,7 +1774,7 @@ img, svg {
 }
 
 .obs-cli-inline {
-  margin-top: 28px;
+  margin-top: auto;
   padding-top: 18px;
   border-top: 1px solid var(--border);
 }
@@ -1755,7 +1831,8 @@ img, svg {
 
 .graph-head .obs-title {
   margin-bottom: 8px;
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-size: clamp(1.3rem, 1.7vw, 1.5rem);
+  line-height: 1.2;
 }
 
 .graph-sub {
@@ -1831,9 +1908,9 @@ img, svg {
 }
 
 .evidence-chip.is-selected {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .evidence-chip.is-highlighted {
@@ -2434,14 +2511,14 @@ img, svg {
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 12px;
 }
 
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 16px;
+  gap: 5px;
+  margin-bottom: 12px;
 }
 
 .form-field label {
@@ -2486,7 +2563,7 @@ img, svg {
 
 .form-field textarea {
   resize: vertical;
-  min-height: 124px;
+  min-height: 112px;
 }
 
 .field-error {
@@ -2527,10 +2604,22 @@ img, svg {
    12. Footer
    -------------------------------------------------------------------------- */
 .site-footer {
+  position: relative;
   padding-top: clamp(36px, 5vw, 56px);
   padding-bottom: clamp(36px, 5vw, 56px);
   border-top: 1px solid var(--border);
   background: var(--surface-well);
+}
+
+.site-footer::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: clamp(12px, 4vw, 40px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .footer-inner {
@@ -2548,7 +2637,7 @@ img, svg {
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.03em;
-  color: var(--text-3);
+  color: var(--text-2);
 }
 
 .footer-copy {
@@ -3275,9 +3364,6 @@ img, svg {
     justify-content: flex-end;
   }
 
-  .status-legend {
-    display: none;
-  }
 
   .evidence-targets,
   .form-row {
@@ -3316,6 +3402,30 @@ img, svg {
 
   .signal-dot {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .work-toolbar {
+    gap: 12px;
+  }
+
+  .filter-group {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+  }
+
+  .filter-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex: 0 0 auto;
   }
 }
 
@@ -3421,7 +3531,7 @@ img, svg {
   }
 
   .project-row {
-    padding-right: 44px;
+    padding: 20px 44px 20px 14px;
   }
 
   .row-action-hint {
@@ -3489,6 +3599,15 @@ img, svg {
     font-size: 10.5pt;
   }
 
+  .section-header::before,
+  .section-header::after,
+  .preview-rule::after,
+  .preview-flow::before,
+  .preview-flow .flow-node::before,
+  .site-footer::after {
+    display: none !important;
+  }
+
   .site-header,
   .hero-plate,
   .work-preview,
@@ -3529,6 +3648,11 @@ img, svg {
   }
 
   .section-inverse {
+    --text: #000;
+    --text-2: #222;
+    --text-3: #444;
+    --border: #ccc;
+    --border-strong: #999;
     background: #fff;
     color: #000;
   }

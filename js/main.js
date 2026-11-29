@@ -958,22 +958,6 @@
     });
   }
 
-  function renderStatusLegend() {
-    var legend = $('#project-status-legend');
-    if (!legend) return;
-    clearNode(legend);
-
-    var statuses = [];
-    data.projects.forEach(function (project) {
-      if (!project.status || statuses.some(function (item) { return item.status === project.status; })) return;
-      statuses.push({ status: project.status, statusKey: project.statusKey });
-    });
-
-    statuses.forEach(function (item) {
-      legend.appendChild(createStatusBadge(item.status, item.statusKey));
-    });
-  }
-
   function setPreview(project, animate) {
     var inner = $('#preview-inner');
     if (!inner || !project) return;
@@ -2311,7 +2295,6 @@
      ------------------------------------------------------------------------ */
   hydrateProfile();
   renderFilters();
-  renderStatusLegend();
   renderProjects();
   initEvidenceGraph();
   renderResearch();

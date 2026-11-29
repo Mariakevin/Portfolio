@@ -125,6 +125,11 @@ window.PORTFOLIO_DATA = {
       repoUrl: 'https://github.com/Mariakevin/FundusNet',
       problem:
         'A screening model should make its limits visible. FundusNet explores how to pair a retinal-image prediction with uncertainty signals and a visual explanation a reviewer can inspect.',
+      constraints: [
+        'Ongoing research prototype; not a clinically validated medical device.',
+        'Trained on a public dataset; generalization across unseen cameras, populations, and clinical settings is untested.',
+        'Requires reviewable fundus inputs; non-fundus uploads are rejected and low-quality scans are flagged.'
+      ],
       architecture: [
         'Fundus image check',
         'Image quality screen',
@@ -178,6 +183,11 @@ window.PORTFOLIO_DATA = {
       repoUrl: 'https://github.com/Mariakevin/JobMatchAI',
       problem:
         'Students need to understand why an internship fits or fails their requirements without mistaking an automated match score for a hiring prediction.',
+      constraints: [
+        'Ongoing prototype; it does not predict hiring decisions, guarantee interviews, or verify an employer.',
+        'Automated extraction can miss context; students must verify extracted facts.',
+        'Resume and listing text are treated as untrusted input.'
+      ],
       architecture: [
         'Untrusted text extraction',
         'Deterministic eligibility',
@@ -231,6 +241,11 @@ window.PORTFOLIO_DATA = {
       repoUrl: 'https://github.com/Mariakevin/FinAI',
       problem:
         'Raw transaction lists rarely give a clear picture of recurring expenses or budget headroom without manual spreadsheet cleanup.',
+      constraints: [
+        'Completed prototype; insight quality depends on the Gemini service and completeness of logged transactions.',
+        'No formal evaluation of recommendation accuracy is published.',
+        'Model credentials and prompts stay inside the server-side edge function.'
+      ],
       architecture: [
         'React TypeScript client',
         'Budget and chart views',
@@ -282,6 +297,11 @@ window.PORTFOLIO_DATA = {
       repoUrl: 'https://github.com/Mariakevin/LedgePill',
       problem:
         'A compact desktop companion should react to media, volume, notifications, and Bluetooth events cleanly while feeling native to each operating system.',
+      constraints: [
+        'Ongoing platform beta; Linux is the primary mature target.',
+        'Windows and Android companions are beta and less tested.',
+        'No shared web runtime; platform feature parity is not identical.'
+      ],
       architecture: [
         'Linux GTK4 and D-Bus',
         'Windows WPF companion',

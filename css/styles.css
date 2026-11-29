@@ -2918,6 +2918,11 @@ img, svg {
   background: var(--status-beta-bg);
 }
 
+.case-constraints {
+  padding: 16px;
+  background: var(--surface-well);
+}
+
 .case-research-link {
   display: flex;
   flex-wrap: wrap;

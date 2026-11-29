@@ -1229,6 +1229,13 @@
   function closeDialog(dialog, skipRestoreFocus) {
     if (!dialog) return;
     dialog.__skipRestoreFocus = Boolean(skipRestoreFocus);
+    if (dialog.id === 'project-modal' && dialog.open) {
+      var restoreHash = dialog.__prevHash || '';
+      dialog.__prevHash = null;
+      try {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search + restoreHash);
+      } catch (e) {}
+    }
     if (typeof dialog.close === 'function') {
       if (dialog.open) {
         dialog.close();
@@ -1246,6 +1253,12 @@
     }
   }
 
+  function readCaseHash() {
+    var h = window.location.hash || '';
+    if (h.indexOf('#case/') === 0) return decodeURIComponent(h.slice(6));
+    return null;
+  }
+
   function openProjectModal(projectId, triggerEl) {
     var projIndex = data.projects.findIndex(function (item) {
       return item.id === projectId;
@@ -1257,7 +1270,19 @@
 
     currentModalProjectId = proj.id;
 
-    $('#modal-category').textContent = proj.category + ' (' + proj.status + ')';
+    // Permalink
+    if (!wasOpen) {
+      var prevHash = window.location.hash || '';
+      if (prevHash.indexOf('#case/') === 0) prevHash = '';
+      modal.__prevHash = prevHash;
+    }
+    try {
+      window.history.replaceState(null, '', '#case/' + proj.id);
+    } catch (e) {}
+
+    var categoryLabel = proj.category + ' (' + proj.status + ')';
+    if (proj.role) categoryLabel += ' · ' + proj.role;
+    $('#modal-category').textContent = categoryLabel;
     $('#modal-title').textContent = proj.title;
 
     var modalBody = $('#modal-body');
@@ -1269,6 +1294,18 @@
     problemBlock.appendChild(el('h3', '', 'Problem and objectives'));
     problemBlock.appendChild(el('p', '', proj.problem));
     modalBody.appendChild(problemBlock);
+
+    // Constraints
+    if (proj.constraints && proj.constraints.length) {
+      var constraintsBlock = el('section', 'case-block case-constraints');
+      constraintsBlock.appendChild(el('h3', '', 'Constraints'));
+      var constraintsList = el('ul', 'case-list');
+      proj.constraints.forEach(function (item) {
+        constraintsList.appendChild(el('li', '', item));
+      });
+      constraintsBlock.appendChild(constraintsList);
+      modalBody.appendChild(constraintsBlock);
+    }
 
     // 2. Interactive Execution Sequence
     var archBlock = el('section', 'case-block');
@@ -2462,6 +2499,10 @@
   initMobileNav();
 
   initProjectModal();
+
+  var initialCase = readCaseHash();
+  if (initialCase) openProjectModal(initialCase);
+
   initProjectPreview();
   initTerminal();
   initContact();
